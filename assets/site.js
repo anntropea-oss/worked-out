@@ -17,3 +17,26 @@ for (const link of document.querySelectorAll("[data-seek]")) {
     // Seeking never autoplays or changes volume.
   });
 }
+
+// RSS remains usable without JavaScript: expand the explanation and copy the field.
+for (const button of document.querySelectorAll("[data-copy-feed]")) {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    const input = document.getElementById(button.dataset.copyFeed);
+    const status = button
+      .closest(".rss-instructions")
+      .querySelector("[data-copy-status]");
+    try {
+      if (!navigator.clipboard?.writeText)
+        throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(input.value);
+      status.textContent =
+        "RSS feed URL copied. Paste it into your podcast app.";
+    } catch {
+      input.focus();
+      input.select();
+      status.textContent =
+        "Select and copy the feed address above, then paste it into your podcast app.";
+    }
+  });
+}
