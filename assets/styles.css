@@ -781,3 +781,37 @@ audio {
 .rss-address {
   font-size: 1rem;
 }
+
+.archive-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.archive-link > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.guest-invitation {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--teal);
+  color: var(--ink);
+}
+.guest-invitation h2 {
+  font-size: 2.5rem;
+}
+.site-footer .guest-invitation > p {
+  margin: 0 0 1rem;
+}
+.site-footer .guest-invitation .contact-address {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.guest-invitation:focus-visible {
+  outline: 3px solid #69418c;
+  outline-offset: 5px;
+}
